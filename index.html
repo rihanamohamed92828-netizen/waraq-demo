@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ورق | مكتبة في الدور التالت</title>
+<meta name="theme-color" content="#dd6327">
+<meta name="description" content="مشروع مكتبة صغيرة في الدور التالت. الأسانسير بيوصّلك، وكل دور بيحكي حاجة من المشروع.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== chrome ===== -->
+<header class="brand"><span class="brand-mark" aria-hidden="true"></span><span>ورق</span></header>
+
+<button class="sound" id="sound" type="button" aria-pressed="false" aria-label="الصوت">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3l4-3v12l-4-3H4z"/><path class="wave" d="M15 8.5a5 5 0 0 1 0 7"/><path class="wave2" d="M18 6a8.5 8.5 0 0 1 0 12"/><path class="cross" d="M16 9l5 6M21 9l-5 6"/></svg>
+</button>
+
+<nav class="lift" id="lift" aria-label="أدوار"></nav>
+
+<div class="rail">
+  <button class="up" id="up" type="button" aria-label="اطلع دور">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l6 7h-4v7h-4v-7H6z"/></svg>
+    <span>اطلع</span>
+  </button>
+  <div class="tally" id="tally">الأرضي</div>
+</div>
+
+<main class="deck" id="deck">
+
+  <!-- ===== الأرضي ===== -->
+  <section class="floor floor--cover" data-bg="#dd6327" data-ink="#182018" data-label="الأرضي">
+    <div class="art art--cover">
+      <canvas class="dust"></canvas>
+      <div class="liftdoor" aria-hidden="true">
+        <svg viewBox="0 0 120 224" fill="none">
+          <rect class="b-out" x="18" y="8" width="84" height="208" rx="2"/>
+          <g class="b-floors">
+            <line x1="18" y1="34" x2="102" y2="34"/><line x1="18" y1="60" x2="102" y2="60"/>
+            <line x1="18" y1="86" x2="102" y2="86"/><line x1="18" y1="112" x2="102" y2="112"/>
+            <line x1="18" y1="138" x2="102" y2="138"/><line x1="18" y1="164" x2="102" y2="164"/>
+            <line x1="18" y1="190" x2="102" y2="190"/>
+          </g>
+          <line class="b-shaft" x1="48" y1="8" x2="48" y2="216"/>
+          <line class="b-shaft" x1="72" y1="8" x2="72" y2="216"/>
+          <line class="b-cable" x1="60" y1="8" x2="60" y2="126"/>
+          <g class="b-cabin">
+            <rect x="52" y="126" width="16" height="22" rx="1.5"/>
+            <path d="M60 132v10M56.5 136l3.5-3.5 3.5 3.5"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="copy">
+      <span class="eyebrow">مشروع مكتبة · الدور التالت</span>
+      <h1 class="mega">ورق</h1>
+      <p class="aside">ثمانية أدوار بينك وبين الرف. كل دور بيحكي حاجة من المشروع، وكل دور فيه حاجة تعملها بإيدك. متستعجلنيش، إحنا طالعين.</p>
+      <button class="hint" data-act="up" type="button">اركب · اطلع</button>
+    </div>
+  </section>
+
+  <!-- ===== ١ ليه ===== -->
+  <section class="floor" data-bg="#f1e7d4" data-ink="#182018" data-label="١ · ليه">
+    <div class="art art--bell" data-num="١">
+      <div class="bell-wrap">
+        <div class="slot"><div class="slip"><span class="slip-word">وقت</span><em>ده اللي بنبيعه</em></div></div>
+        <button class="bell" id="bell" type="button" aria-label="دوس الجرس">
+          <span class="bell-plate">دوس</span>
+        </button>
+        <div class="bell-ring" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="copy">
+      <span class="eyebrow">الدور الأول · ليه</span>
+      <h2>في المدينة دي كل حاجة بتوصل في نص ساعة، إلا المكان اللي تقعد فيه ساعتين.</h2>
+      <p class="aside">بدأنا من السؤال ده. مكتبة صغيرة، رفوف قليلة، وكرسي قدام الشباك محدش بيستعجلك عليه.</p>
+      <button class="hint" data-act="bell" type="button">دوس الجرس، في ورقة هتطلع</button>
+    </div>
+  </section>
+
+  <!-- ===== ٢ المكان ===== -->
+  <section class="floor floor--dark" data-bg="#1c2a23" data-ink="#f1e7d4" data-label="٢ · المكان">
+    <div class="art art--shelf" data-num="٢">
+      <div class="shelf-stage">
+        <div class="shelf" id="shelf">
+          <div class="shelf-inner" id="shelfInner"></div>
+          <div class="shelf-board"></div>
+        </div>
+        <div class="shelf-cap">اسحب الرف ←</div>
+      </div>
+    </div>
+    <div class="copy">
+      <span class="eyebrow">الدور التاني · المكان</span>
+      <h2>٤٢ متر، رفّين، وشباك على الشارع.</h2>
+      <p class="aside">الرفوف على الحيطة الشمال، والكراسي عند الشباك. اللي بيدخل بيقعد، واللي بيقعد بيقوم بكتاب.</p>
+      <button class="hint" data-act="shelf" type="button">اسحب الرف، شوف اللي عليه</button>
+    </div>
+  </section>
+
+  <!-- ===== ٣ الاختيار ===== -->
+  <section class="floor floor--blue" data-bg="#26445c" data-ink="#f4ecdc" data-label="٣ · الاختيار">
+    <div class="art art--book" data-num="٣">
+      <div class="book-stage">
+      <div class="book" id="book" tabindex="0" role="button" aria-label="اقلب الكتاب">
+        <div class="book-face book-front">
+          <span class="book-kicker">من رف المكتبة</span>
+          <span class="book-title">كلام على ورق</span>
+          <span class="book-line"></span>
+          <span class="book-tip">اقلبني</span>
+        </div>
+        <div class="book-face book-back">
+          <span class="book-kicker">قاعدة الرف</span>
+          <ol class="book-rules">
+            <li>اتقرا قبل ما يتشترى.</li>
+            <li>لو ماعجبش حد فينا، مابيطلعش الرف.</li>
+            <li>اللي بيخلص، بنكتب عنه ورقة صغيرة.</li>
+          </ol>
+          <span class="book-stamp">مقروء</span>
+        </div>
+      </div>
+      <div class="book-shadow" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="copy">
+      <span class="eyebrow">الدور التالت · الاختيار</span>
+      <h2>مفيش كتاب هنا جاي بالصدفة.</h2>
+      <p class="aside">كل كتاب على الرف اتقرا قبل ما يتشترى. الرف مش مخزن، الرف رأي.</p>
+      <button class="hint" data-act="book" type="button">اقلب الكتاب</button>
+    </div>
+  </section>
+
+  <!-- ===== ٤ الطلب ===== -->
+  <section class="floor floor--paper" data-bg="#e7dcc4" data-ink="#182018" data-label="٤ · الطلب">
+    <div class="art art--receipt" data-num="٤">
+      <div class="printer" id="printer">
+        <div class="printer-top"><span></span><span></span><span></span></div>
+        <div class="printer-slot"></div>
+        <div class="receipt">
+          <div class="r-brand">ورق</div>
+          <div class="r-row"><span>الطلب</span><span>كلام على ورق</span></div>
+          <div class="r-row"><span>الاسم</span><span>باسمك</span></div>
+          <div class="r-row"><span>المكان</span><span>الدرج · الدور التالت</span></div>
+          <div class="r-row"><span>الاستلام</span><span>وقت ما تحب</span></div>
+          <div class="r-thanks">جاهز في نص ساعة</div>
+          <div class="r-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="hold-meter" id="holdMeter"><i id="holdFill"></i></div>
+    </div>
+    <div class="copy">
+      <span class="eyebrow">الدور الرابع · الطلب</span>
+      <h2>تختار من هنا، وتستلم من هناك.</h2>
+      <p class="aside">اختار كتاب من الموقع، إحنا نجهزه ونحطه في الدرج باسمك، وتعدي تاخده وقت ما تحب. مفيش توصيل، الدرج أقرب.</p>
+      <button class="hint" data-act="receipt" type="button">اضغط وطوّل، الفاتورة هتطلع</button>
+    </div>
+  </section>
+
+  <!-- ===== ٥ الناس ===== -->
+  <section class="floor floor--gold" data-bg="#d8a53c" data-ink="#182018" data-label="٥ · الناس">
+    <div class="art art--link" data-num="٥">
+      <div class="pass-on" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><path d="M18 92c14-26 34-42 62-52"/><path d="M62 34l20-4-6 19"/></svg>
+        <span>لواحد بس</span>
+      </div>
+      <div class="linkcard" id="linkCard">
+        <span class="link-kicker">اللينك</span>
+        <span class="link-url">waraq.eg</span>
+        <button class="copy-btn" id="copyBtn" type="button">انسخ اللينك</button>
+        <span class="copy-note" id="copyNote">ابعته لواحد بس</span>
+      </div>
+      <div class="clap" id="clap" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="copy">
+      <span class="eyebrow">الدور الخامس · الناس</span>
+      <h2>المكتبة بتكبر لما حد يجيب حد.</h2>
+      <p class="aside">مفيش إعلانات. أول خمسين واحد جم من لينك اتبعت لواحد صاحبهم، وكل واحد جاب واحد معاه.</p>
+      <button class="hint" data-act="copy" type="button">ابعت اللينك لواحد</button>
+    </div>
+  </section>
+
+  <!-- ===== ٦ الافتتاح ===== -->
+  <section class="floor floor--red" data-bg="#7a2f2b" data-ink="#f4ecdc" data-label="٦ · الافتتاح">
+    <div class="art art--clock" data-num="٦">
+      <div class="clock">
+        <div class="clock-face">
+          <span class="tick">٥</span><span class="tick">٦</span><span class="tick">٧</span>
+          <span class="tick">٨</span><span class="tick">٩</span><span class="tick">١٠</span>
+          <span class="clock-needle" id="needle"></span>
+          <span class="clock-pin"></span>
+        </div>
+        <div class="clock-read" id="clockRead">اظبط الساعة</div>
+      </div>
+      <div class="date-card" id="dateCard">
+        <span class="date-kicker">الافتتاح</span>
+        <strong>السبت ٩ يناير</strong>
+        <span>من ٥ لـ ١٠ بالليل</span>
+      </div>
+    </div>
+    <div class="copy">
+      <span class="eyebrow">الدور السادس · الافتتاح</span>
+      <h2>بنفتح السبت ٩ يناير.</h2>
+      <p class="aside">أول ٣٠ واحد ليهم كتاب هدية، والقهوة على حسابنا. الباب بيفضل مفتوح لحد ١٠ بالليل.</p>
+      <button class="hint" data-act="clock" type="button">اظبط الساعة على ٩</button>
+    </div>
+  </section>
+
+  <!-- ===== السطح ===== -->
+  <section class="floor floor--roof" data-bg="#8fb0bd" data-ink="#f6efe2" data-label="السطح">
+    <div class="skybg" aria-hidden="true">
+      <span class="sun"></span>
+      <span class="cloud c1"></span><span class="cloud c2"></span>
+      <span class="scrim"></span>
+      <svg class="skyline" viewBox="0 0 1200 240" preserveAspectRatio="none">
+        <path d="M0 240V150h60v-30h40v30h70V110h50v40h60v-70h30v70h80v-40h60v40h70v-60h40v60h90v-30h60v30h70v-50h50v50h80v-40h60v40h80v-70h40v70h60v-30h50v30h60z"/>
+      </svg>
+    </div>
+    <div class="art art--roof">
+      <div class="roof-card">
+        <span class="roof-kicker">مكتبة ورق</span>
+        <strong>السبت ٩ يناير · من ٥ لـ ١٠</strong>
+        <span class="roof-addr">٣ شارع سعد زغلول، الدور التالت — فوق المخبز</span>
+        <div class="roof-actions">
+          <button class="hint" data-act="book-seat" type="button">احجز مكانك</button>
+          <button class="ghost" data-act="save-card" type="button">نزّل البطاقة</button>
+        </div>
+      </div>
+    </div>
+    <div class="copy">
+      <span class="eyebrow">السطح · وصلنا</span>
+      <h2>وصلنا.</h2>
+      <p class="aside">من فوق المكتبة باينة زي علبة صغيرة في حي كبير. الباب مفتوح من ٩ يناير، والأسانسير شغال.</p>
+      <button class="hint hint--down" data-act="ground" type="button">ننزل تاني؟</button>
+    </div>
+  </section>
+
+</main>
+
+<dialog class="sheet" id="sheet">
+  <form method="dialog" class="sheet-form" id="sheetForm">
+    <span class="eyebrow">الافتتاح · السبت ٩ يناير</span>
+    <h3>احجز مكانك</h3>
+    <label>اسمك<input name="name" type="text" autocomplete="name" required placeholder="الاسم"></label>
+    <label>تليفونك<input name="phone" type="tel" inputmode="tel" required placeholder="01xxxxxxxxx"></label>
+    <div class="sheet-actions">
+      <button class="hint" value="ok" type="submit">احجز</button>
+      <button class="ghost" value="cancel" type="submit">بعدين</button>
+    </div>
+    <p class="sheet-note" id="sheetNote">ده عرض تجريبي، مفيش بيانات بتتسجل.</p>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
